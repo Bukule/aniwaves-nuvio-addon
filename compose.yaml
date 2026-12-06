@@ -1,0 +1,24 @@
+services:
+  aniwaves:
+    build: .
+    image: aniwaves-nuvio-addon:1.1.0
+    container_name: aniwaves
+    ports:
+      - "17009:7000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      TZ: Europe/Budapest
+      PORT: "7000"
+      ANIWAVES_PAGE_KEY: "${ANIWAVES_PAGE_KEY:-}"
+      ANIWAVES_SOURCE_ENC_KEY: "${ANIWAVES_SOURCE_ENC_KEY:-}"
+      ANIWAVES_SOURCE_ENC_IV: "${ANIWAVES_SOURCE_ENC_IV:-}"
+      ANIWAVES_CDN_TOKEN_SECRET: "${ANIWAVES_CDN_TOKEN_SECRET:-}"
+      CONFIG_PATH: /app/data/config.json
+      ADDON_URL: "${ANIWAVES_ADDON_URL:-}"
+      STREAM_CACHE_MS: "${STREAM_CACHE_MS:-600000}"
+      INDEX_TTL_MS: "${INDEX_TTL_MS:-21600000}"
+    restart: unless-stopped
+    labels:
+      org.opencontainers.image.title: "AniWaves (Nuvio & Stremio Addon)"
+      org.opencontainers.image.description: "Anime sorozatok es filmek az aniwaves.org oldalrol, lejatszhato HLS forrasokkal"
